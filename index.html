@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auxílio VIP Color</title>
+    <style>
+        body { background: radial-gradient(circle, #1a1a1a 0%, #000 100%); display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        
+        /* Interface Quadrada Roxa com Bordas Pretas */
+        #login, #painel { 
+            width: 360px; height: 420px; 
+            background: linear-gradient(135deg, #6a0dad 0%, #4b0082 100%); 
+            border: 6px solid #000; 
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+            padding: 20px; color: white; box-sizing: border-box; 
+        }
+
+        /* Login */
+        h2 { text-shadow: 2px 2px #000; color: #00ffcc; text-align: center; margin-top: 0; }
+        input[type="text"] { width: 100%; padding: 12px; margin: 20px 0; border: 3px solid #000; background: #fff; font-weight: bold; color: #000; box-sizing: border-box; }
+        .btn-entrar { background: #000; color: #00ffcc; border-radius: 20px; padding: 12px; border: 1px solid #00ffcc; cursor: pointer; width: 100%; font-weight: bold; text-transform: uppercase; }
+
+        /* Estrutura Painel */
+        .container { display: flex; height: 260px; }
+        .sidebar { width: 55px; display: flex; flex-direction: column; gap: 15px; border-right: 2px solid rgba(0,0,0,0.5); }
+        .sidebar span { font-size: 26px; cursor: pointer; padding: 5px; text-align: center; transition: 0.3s; filter: drop-shadow(0 0 5px black); }
+        .sidebar span:hover { transform: scale(1.2); background: rgba(0,0,0,0.2); border-radius: 10px; }
+        .content { flex: 1; padding-left: 15px; overflow-y: auto; }
+
+        /* Estilo das Opções */
+        .secao { display: none; }
+        .secao.active { display: block; }
+        .item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: rgba(0,0,0,0.3); padding: 8px; border-radius: 8px; border-left: 4px solid #00ffcc; font-size: 14px; }
+        
+        /* Switch */
+        .switch { position: relative; display: inline-block; width: 34px; height: 18px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #555; transition: .4s; border-radius: 20px; }
+        .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #00ff00; }
+        input:checked + .slider:before { transform: translateX(16px); }
+
+        input[type="range"] { width: 100%; accent-color: #00ffcc; }
+        
+        /* CMD e Botões de Injeção */
+        #cmd { background: #000; color: #00ff00; font-family: monospace; padding: 8px; margin-top: 15px; font-size: 10px; height: 65px; border: 1px solid #333; border-radius: 5px; line-height: 1.2; }
+        .btn-inj { background: #000; color: #ff00ff; border: 1px solid #ff00ff; padding: 8px; margin-top: 5px; cursor: pointer; width: 100%; border-radius: 10px; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Tela de Login -->
+    <div id="login">
+        <h2>SISTEMA DE KEY</h2>
+        <input type="text" id="keyInput" placeholder="DIGITE A KEY">
+        <button class="btn-entrar" onclick="verificar()">Entrar no auxílio</button>
+    </div>
+
+    <!-- Interface do Painel -->
+    <div id="painel" class="hidden">
+        <div class="container">
+            <div class="sidebar">
+                <span onclick="mudar('aim')">📱</span>
+                <span onclick="mudar('arm')">🔫</span>
+                <span onclick="mudar('div')">✨</span>
+                <span onclick="mudar('seg')">🛡️</span>
+                <span onclick="mudar('inj')">🚀</span>
+            </div>
+            
+            <div class="content">
+                <!-- 1. Aimbot -->
+                <div id="aim" class="secao active">
+                    <b style="color: #00ffcc;">aimbot📱</b>
+                    <div class="item"><span>Aimbot Full</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                    <div class="item"><span>Aumentar Precisão</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                    <small>FOV: <span id="fVal">140</span></small>
+                    <input type="range" min="0" max="280" value="140" oninput="fVal.innerText = this.value">
+                </div>
+
+                <!-- 2. Arma -->
+                <div id="arm" class="secao">
+                    <b style="color: #00ffcc;">arma 🔫</b>
+                    <div class="item"><span>Arma sem recuo</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                </div>
+
+                <!-- 3. Diverso -->
+                <div id="div" class="secao">
+                    <b style="color: #00ffcc;">diverso✨</b>
+                    <div class="item"><span>Forçar 260 fps</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                    <div class="item"><span>Otimização rápida</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                </div>
+
+                <!-- 4. Segurança -->
+                <div id="seg" class="secao">
+                    <b style="color: #00ffcc;">segurança🛡️</b>
+                    <div class="item"><span>Força de proteção</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                </div>
+
+                <!-- 5. Injeção -->
+                <div id="inj" class="secao">
+                    <b style="color: #00ffcc;">injeção🚀</b>
+                    <button class="btn-inj" onclick="injetar('Free Fire')">ABRIR FREE FIRE</button>
+                    <button class="btn-inj" onclick="injetar('Free Fire MAX')">ABRIR FREE FIRE MAX</button>
+                </div>
+            </div>
+        </div>
+        <!-- CMD com a mensagem específica -->
+        <div id="cmd">> Aguardando...</div>
+    </div>
+
+    <script>
+        function verificar() {
+            if (document.getElementById('keyInput').value === "IHDEVEU2026") {
+                document.getElementById('login').classList.add('hidden');
+                document.getElementById('painel').classList.remove('hidden');
+            } else { alert("Key Incorreta!"); }
+        }
+
+        function mudar(id) {
+            document.querySelectorAll('.secao').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function injetar(jogo) {
+            alert("INJEÇÃO PRONTA");
+            const cmd = document.getElementById('cmd');
+            cmd.innerHTML = `> injetando as funções e abrindo ${jogo}<br>> esse auxílio não irá puxar para cabeça automático`;
+        }
+    </script>
+</body>
+</html>
